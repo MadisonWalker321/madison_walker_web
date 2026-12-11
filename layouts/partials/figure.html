@@ -1,7 +1,6 @@
 {{ $f := . }}
 <figure class="fig">
   <img src="{{ $f.src | relURL }}" alt="{{ $f.alt }}" width="{{ $f.w }}" height="{{ $f.h }}" style="max-width:min(100%,{{ $f.max | default $f.w }}px)" loading="lazy" decoding="async">
-  {{ with $f.caption}}<figcaption>{{ . }}</figcaption>{{ end }}
   {{ with $f.checks }}
   <table class="checks">
     <thead><tr><th scope="col">Candidate</th>{{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
